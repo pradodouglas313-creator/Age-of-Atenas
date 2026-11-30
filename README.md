@@ -9,3 +9,6 @@ Jogo de plataforma e ação 2D na Grécia Antiga. Nikias, um jovem de Atenas, en
 - Versão para Windows: veja a aba **Releases**.
 
 Feito com GDevelop 5. Versão 2.4.6.
+
+## Código-fonte
+A pasta [`codigo-fonte/`](codigo-fonte/) tem o código das melhorias, as artes, os scripts de build e o export original do GDevelop.
