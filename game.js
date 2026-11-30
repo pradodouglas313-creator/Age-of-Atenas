@@ -20082,13 +20082,12 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
       { id: 'casa', x: 140, y: 110, label: 'Casa e Porão', icon: 'house', done: capa(rs) || q, cur: name === 'Casa' || name === 'Porão' },
       { id: 'templo', x: 420, y: 230, label: 'Templo de Atena', icon: 'temple', done: stage >= 2, cur: name === 'dentro_do_templo' },
       { id: 'arena', x: 660, y: 140, label: 'Arena de Ares', icon: 'arena', done: stage >= 3, cur: name === 'boss_figth' },
-      { id: 'sala', x: 880, y: 250, label: 'Salão da Memória', icon: 'stones', done: false, cur: name === 'Sala_info' },
     ];
     const reach = { vila: true, casa: true, templo: q, arena: stage >= 1, sala: stage >= 2 };
     let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
     s += `<path d="M30 340 C 200 300, 260 360, 400 330 S 700 360, 980 320" fill="none" stroke="#b9a070" stroke-width="2"/>`;
     s += `<path d="M120 280 L140 110" stroke="#7a5524" stroke-width="4" stroke-dasharray="8 8"/>`;
-    s += `<path d="M120 280 C 250 300, 300 220, 420 230 S 560 120, 660 140 S 820 260, 880 250" fill="none" stroke="#7a5524" stroke-width="5" stroke-dasharray="12 8"/>`;
+    s += `<path d="M120 280 C 250 300, 300 220, 420 230 S 560 120, 660 140" fill="none" stroke="#7a5524" stroke-width="5" stroke-dasharray="12 8"/>`;
     nodes.forEach((n) => {
       const col = !reach[n.id] ? '#a99a7a' : n.done ? '#e8c35a' : '#f8eed6';
       if (n.cur) s += `<circle cx="${n.x}" cy="${n.y - 8}" r="38" fill="none" stroke="#c8962e" stroke-width="5"><animate attributeName="r" values="32;42;32" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>`;
@@ -21552,13 +21551,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
       coins >= COIN_TOTAL
         ? { who: 'ATENA', t: 'E das oito dracmas da coruja, nenhuma escapou dos seus olhos. Nada passa despercebido pela coruja... nem por você.' }
         : { t: 'Dizem que ainda há <b>' + (COIN_TOTAL - coins) + '</b> dracma' + (COIN_TOTAL - coins > 1 ? 's' : '') + ' da coruja perdida' + (COIN_TOTAL - coins > 1 ? 's' : '') + ' pela cidade, esperando por quem tiver olhos atentos.' },
-      read >= 9
-        ? { t: 'Você leu toda a história de Atenas no Salão da Memória. Quem conhece o passado sabe proteger o futuro.' }
-        : { t: 'No Salão da Memória, você leu <b>' + read + ' de 9</b> histórias. As outras continuam lá, esperando por você.' },
-      { t: 'Das memórias de Atena, ' + HERO + ' guardou para sempre a coragem de <b>Maratona</b>, a inteligência de <b>Salamina</b>, a beleza do <b>Partenon</b>, o riso e o choro do <b>teatro</b>, a voz do povo na <b>Assembleia</b> e a riqueza do <b>Pireu</b>.' },
       { t: 'Com os cinco artefatos divinos, ' + HERO + ' venceu o Minotauro, Ártemis, Hades, Afrodite e Poseidon, passou no <b>julgamento de Zeus</b> e derrotou <b>Ares no Monte Olimpo</b>.' },
-      AGE.story.examBest >= 7 ? { who: 'SÓCRATES', t: 'Na Prova de Sócrates, ' + HERO + ' acertou <b>' + AGE.story.examBest + ' de 10</b>. "Só sei que nada sei... mas esse garoto sabe bastante!"' }
-        : { t: 'Sócrates ainda espera no Salão da Memória, com dez perguntas sobre Atenas...' },
       ...characterSlides(),
       { t: 'Nos anos seguintes, Atenas viveu sua <b>Era de Ouro</b>: o Partenon foi erguido, a democracia cresceu e filósofos como Sócrates mudaram o mundo.' },
       { t: 'Mas Ares tinha razão em uma coisa: a guerra voltaria. Em 431 a.C., Atenas e Esparta começaram a longa <b>Guerra do Peloponeso</b>...' },
@@ -21613,7 +21606,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
       q('.stars').innerHTML = [1, 2, 3].map((k) => '<i class="' + (k <= stars ? 'on' : '') + '">★</i>').join('');
       const row = (a, b) => '<span>' + a + '</span><span>' + b + '</span>';
       q('.stats').innerHTML = row('Tempo de jogo', fmtTime(S.t)) + row('Espartanos derrotados', S.kills) + row('Flechas disparadas', S.arrows) +
-        row('Golpes bloqueados', S.blocks) + row('Quedas em batalha', d) + row('Histórias lidas', read + ' / 9') + row('Dracmas da Coruja', coins + ' / ' + COIN_TOTAL) + row('Memórias vividas', memCount() + ' / ' + memTotal()) + row('Pergaminhos de Atenas', codexCount() + ' / ' + CODEX.length) + row('Prova de Sócrates', AGE.story.examBest ? AGE.story.examBest + ' / 10' : '—') + row('Nível', E().lv) + row('Conquistas', ACH.filter((x) => E().ach[x.id]).length + ' / ' + ACH.length) + row('Baús', CHESTS.filter((c) => E().chests[c.id]).length + ' / ' + CHESTS.length) + row('Missões secundárias', ['socrates', 'owl', 'hermon'].filter((k) => AGE.story[k] === 'done').length + ' / 3') + row('Dificuldade', D().name);
+        row('Golpes bloqueados', S.blocks) + row('Quedas em batalha', d) + row('Dracmas da Coruja', coins + ' / ' + COIN_TOTAL) + row('Pergaminhos de Atenas', codexCount() + ' / ' + CODEX.length) + row('Nível', E().lv) + row('Conquistas', ACH.filter((x) => E().ach[x.id]).length + ' / ' + ACH.length) + row('Baús', CHESTS.filter((c) => E().chests[c.id]).length + ' / ' + CHESTS.length) + row('Missões secundárias', ['socrates', 'owl', 'hermon'].filter((k) => AGE.story[k] === 'done').length + ' / 3') + row('Dificuldade', D().name);
       q('.c-stats').classList.add('on'); SFX.fanfare();
       openMenu(q('.c-stats'), [
         { label: 'Jogar de novo', action: () => { leave(); goScene(rs, 'tela_inicio', true); } },
@@ -21951,8 +21944,6 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
       row(mark(S.owl), 'A corujinha de Dafne', S.owl === 'done' ? 'Glaukê voa até as dracmas próximas.' : S.owl === 'found' ? 'Leve Glaukê de volta para Dafne.' : S.owl === 'asked' ? 'Procure Glaukê perto do templo, no fim da cidade.' : 'Fale com Dafne, à esquerda do começo da vila.') +
       row(mark(S.hermon), 'O desafio de Hermon', S.hermon === 'done' ? 'O escudo se recupera 2x mais rápido.' : S.hermon === 'active' ? 'Bloqueie golpes com o escudo: ' + Math.min(3, AGE.stats.blocks - (S.hermonStart || 0)) + '/3.' : 'Fale com Hermon depois que a invasão começar.') +
       diaryQuests2(row) +
-      '<div style="color:#ffd36a;margin:1.4vh 0 .5vh">MEMÓRIAS DE ATENAS (' + memCount() + '/' + memTotal() + ')</div>' +
-      MEM_KEYS.map((n) => row(memDone(memKey(n)) ? '<b style="color:#8fdc6a">✔</b>' : '<b style="color:#6a5a40">○</b>', MEM[n].title + ', ' + MEM[n].year)).join('') +
       '<div style="color:#ffd36a;margin:1.4vh 0 .5vh">COLEÇÃO</div>' +
       row('<b style="color:#ffd36a">◎</b>', 'Dracmas da Coruja: ' + AGE.stats.coins.length + '/' + COIN_TOTAL) +
       (S.letter ? row('<b style="color:#ffd36a">✉</b>', 'Pergaminho espartano assinado "A."', S.night ? 'Era de Ares, o deus da guerra.' : 'Quem seria "A."?') : '') + '</div>';
@@ -22969,12 +22960,12 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
   const codexCount = () => Object.keys(AGE.story.codex || {}).length;
   function codexAuto(rs) {
     const S = AGE.story, n = rs.getName(), ids = ['onde', 'origem'];
-    if (n === 'Sala_info' || MEM[n]) ids.push('periodos');
-    Object.keys(CODEX_MEM).forEach((k) => { if (memDone(k) || (AGE.story.realm && AGE.story.realm[k])) ids.push.apply(ids, CODEX_MEM[k]); });
+    if (n === 'Sala_info' || MEM[n] || n === 'caminho_deuses') ids.push('periodos');
+    Object.keys(CODEX_MEM).forEach((k) => { if (memDone(k) || n === 'caminho_deuses' || (AGE.story.realm && AGE.story.realm[k])) ids.push.apply(ids, CODEX_MEM[k]); });
     if (AGE.flags.aegis) ids.push('religiao');
     if (n === 'boss_figth' || n === 'dentro_do_templo' || n === 'Sala_info' || (n === 'jogo_Mara' && quest(rs))) ids.push('esparta');
     if (S.socrates === 'done') ids.push('educacao', 'filosofia');
-    if (n === 'Sala_info' && rs.__age && rs.__age.read && (rs.__age.read[8] || rs.__age.read[9])) ids.push('peloponeso');
+    if (n === 'caminho_deuses' || (n === 'Sala_info' && rs.__age && rs.__age.read && (rs.__age.read[8] || rs.__age.read[9]))) ids.push('peloponeso');
     if (S.examBest >= 7) ids.push('declinio', 'hoje', 'linha', 'heranca', 'filosofia');
     const quiet = !(S.codex && Object.keys(S.codex).length); // primeira vez: libera sem aviso
     unlockCodex(ids, quiet || !!(rs.__age && (rs.__age.cut || rs.__age.dlg)));
@@ -23997,11 +23988,11 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
 
   // ================================================================ OS REINOS DOS DEUSES
   const REALM = {
-    caminho_deuses: { ch: 'VI', title: 'O Caminho dos Deuses', place: 'Caminho dos Deuses' },
-    reino_labirinto: { ch: 'VII', title: 'O Labirinto do Minotauro', place: 'Labirinto de Creta', key: 'labirinto', art: 'o Raio de Zeus', portal: 700 },
-    reino_hades: { ch: 'VIII', title: 'O Reino de Hades', place: 'Submundo', key: 'hades', art: 'o Elmo das Trevas', portal: 1400 },
-    reino_poseidon: { ch: 'IX', title: 'O Poder de Poseidon', place: 'Templo de Poseidon', key: 'poseidon', art: 'o Tridente', portal: 2100 },
-    monte_olimpo: { ch: 'X', title: 'A Guerra do Olimpo', place: 'Monte Olimpo', key: 'olimpo', portal: 2900 },
+    caminho_deuses: { ch: 'V', title: 'O Caminho dos Deuses', place: 'Caminho dos Deuses' },
+    reino_labirinto: { ch: 'VI', title: 'O Labirinto do Minotauro', place: 'Labirinto de Creta', key: 'labirinto', art: 'o Raio de Zeus', portal: 700 },
+    reino_hades: { ch: 'VII', title: 'O Reino de Hades', place: 'Submundo', key: 'hades', art: 'o Elmo das Trevas', portal: 1400 },
+    reino_poseidon: { ch: 'VIII', title: 'O Poder de Poseidon', place: 'Templo de Poseidon', key: 'poseidon', art: 'o Tridente', portal: 2100 },
+    monte_olimpo: { ch: 'IX', title: 'A Guerra do Olimpo', place: 'Monte Olimpo', key: 'olimpo', portal: 2900 },
   };
   Object.keys(REALM).forEach((n) => {
     MEM[n] = Object.assign({ n: REALM[n].ch, realm: true, year: '', portal: 0 }, REALM[n]);
@@ -24081,7 +24072,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     }
     if (!S.hubIntro) {
       S.hubIntro = true; S.hubIntro2 = true;
-      realmIntro(rs, 'VI', [
+      realmIntro(rs, 'V', [
         { say: 'Mas a vitória no templo não foi o fim. Ares fugiu para o Monte Olimpo...', dur: 3.6 },
         { say: 'ATENA: "' + HERO + ', Ares quer começar uma guerra entre os próprios deuses. Se ele vencer, a Grécia inteira vai queimar."', dur: 4.6 },
         { say: 'ATENA: "Para enfrentá-lo no Olimpo, você precisa de cinco artefatos divinos."', dur: 3.6 },
@@ -24165,7 +24156,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     });
     const p = player(rs); if (p) p.setX(-250);
     st.ariadne = makePerson(rs, -120, 0xffd0e0, 5.4, 'ARIADNE'); if (st.ariadne) st.ariadne.s.y = GY;
-    realmIntro(rs, 'VII', [
+    realmIntro(rs, 'VI', [
       { say: 'Creta. Embaixo do palácio do rei Minos, o arquiteto Dédalo construiu um labirinto sem saída.', dur: 4 },
       { say: 'Lá vive o Minotauro: metade homem, metade touro. E Ares escondeu ali o Raio de Zeus.', dur: 4 },
       { say: 'ARIADNE: "Tome este fio de ouro, como fiz com Teseu. Ele mostra o caminho. Mas cuidado com as armadilhas!"', dur: 4.4 },
@@ -24307,7 +24298,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     st.had = { phase: 'explore', spawned: {}, wisps: [], wT: 3 };
     st.caronte = makePerson(rs, 150, 0x8a8a9a, 6, 'CARONTE'); if (st.caronte) st.caronte.s.y = GY;
     const p = player(rs); if (p) p.setX(-250);
-    realmIntro(rs, 'VIII', [
+    realmIntro(rs, 'VII', [
       { say: 'O Submundo: o reino dos mortos, onde governa Hades, irmão de Zeus e de Poseidon.', dur: 4 },
       { say: 'CARONTE: "Para atravessar o rio Estige, os gregos punham uma moeda, o óbolo, na boca dos mortos..."', dur: 4.4 },
       { say: 'CARONTE: "' + (E().money >= 2 ? 'Duas dracmas e eu levo você. Obrigado!' : 'Você não tem moedas? Hmm... passe, herói. Só desta vez.') + '"', dur: 3.4, fn: () => addMoney(-2) },
@@ -24413,7 +24404,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     platform(rs, POS.arenaL + 150, 830, 170, 40, 0x7a5228); platform(rs, POS.arenaL + 520, 830, 170, 40, 0x7a5228);
     st.pos = { phase: 'explore', spawned: {} };
     const p = player(rs); if (p) p.setX(-250);
-    realmIntro(rs, 'IX', [
+    realmIntro(rs, 'VIII', [
       { say: 'O mar Egeu. Aqui fica o antigo templo de Poseidon, deus dos mares e dos terremotos.', dur: 4 },
       { say: 'Foi neste templo que Medusa foi amaldiçoada: quem olhar nos olhos dela vira pedra.', dur: 4 },
       { say: 'Poseidon perdeu Atenas para Atena, lembra? Ares usou essa mágoa para atraí-lo para a guerra.', dur: 4.2 },
@@ -24554,7 +24545,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     const idle = [tex(resFile('Aries.png'))].filter(Boolean);
     const spr = new PIXI.AnimatedSprite(idle.length ? idle : fr); spr.anchor.set(0.5, 0.98); spr.scale.set(4.2); spr.animationSpeed = 0.2; spr.zIndex = 11; spr.x = 2100; spr.y = GY + 8; spr.play(); layer.addChild(spr);
     st.aresSpr = { spr, atk: fr.length ? fr : idle, idle: idle.length ? idle : fr, cur: 'idle' };
-    realmIntro(rs, 'X', [
+    realmIntro(rs, 'IX', [
       { say: 'O Monte Olimpo, morada dos doze deuses. Os deuses assistem em silêncio.', dur: 3.6 },
       realmDone('zeus') ? { say: 'ZEUS: "Ares, meu filho, você foi longe demais. Que este mortal decida a guerra."', dur: 4 } : { say: 'ZEUS observa do trono, desconfiado. Ares sussurrou mentiras no ouvido do pai.', dur: 3.8 },
       { say: 'ARES: "Um mortal com o Raio, o Elmo e o Tridente... Vou adorar quebrar todos eles!"', dur: 4 },
@@ -24646,8 +24637,8 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
   const ART_KEYS = ['labirinto', 'artemis', 'hades', 'afrodite', 'poseidon'];
   const ART_NAME = { labirinto: 'Raio de Zeus', artemis: 'Arco de Ártemis', hades: 'Elmo das Trevas', afrodite: 'Cinto de Afrodite', poseidon: 'Tridente de Poseidon' };
   Object.assign(REALM, {
-    reino_artemis: { ch: 'VIII', title: 'O Bosque de Ártemis', place: 'Bosque Sagrado', key: 'artemis', portal: 1150 },
-    reino_afrodite: { ch: 'X', title: 'O Jardim de Afrodite', place: 'Jardim de Afrodite', key: 'afrodite', portal: 2250 },
+    reino_artemis: { ch: 'VII', title: 'O Bosque de Ártemis', place: 'Bosque Sagrado', key: 'artemis', portal: 1150 },
+    reino_afrodite: { ch: 'IX', title: 'O Jardim de Afrodite', place: 'Jardim de Afrodite', key: 'afrodite', portal: 2250 },
   });
   REALM.reino_labirinto.portal = 600; REALM.reino_hades.portal = 1700; REALM.reino_poseidon.portal = 2800; REALM.monte_olimpo.portal = 3400;
   REALM.reino_hades.ch = 'IX'; REALM.reino_poseidon.ch = 'XI'; REALM.monte_olimpo.ch = 'XII';
@@ -24935,7 +24926,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     // alvos de treino de Ártemis
     [700, 1100, 2300, 2700].forEach((x) => { const g = new PIXI.Graphics(); g.zIndex = 6; layer.addChild(g); st.art.targets.push({ x, y: 925, g, hit: false }); });
     const p = player(rs); if (p) p.setX(-250);
-    realmIntro(rs, 'VIII', [
+    realmIntro(rs, 'VII', [
       { say: 'Um bosque sagrado à luz da lua. Aqui caça Ártemis, irmã gêmea de Apolo e deusa da caça e da natureza.', dur: 4.4 },
       { say: 'Ares convenceu Ártemis de que os humanos iam destruir as florestas dela.', dur: 3.6 },
       { say: 'Uma voz entre as árvores: "Prove que tem boa mira, mortal. Acerte meus alvos com flechas!"', dur: 4 },
@@ -25024,7 +25015,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     platform(rs, AFR.arenaL + 180, 830, 170, 36, 0xe6dfcc); platform(rs, AFR.arenaR - 360, 830, 170, 36, 0xe6dfcc);
     st.afr = { phase: 'explore', spawned: {} };
     const p = player(rs); if (p) p.setX(-250);
-    realmIntro(rs, 'X', [
+    realmIntro(rs, 'IX', [
       { say: 'O Jardim de Afrodite, deusa do amor e da beleza. Rosas, pombas e um perfume doce no ar.', dur: 4 },
       { say: 'No mito, Afrodite era a amada de Ares. Ela vai defendê-lo... com encantos.', dur: 3.8 },
       { say: 'Cuidado: os guardas do jardim estão encantados e não sabem o que fazem.', dur: 3.4 },
@@ -27021,6 +27012,36 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
   }
   AGE._v25 = { spawnBeast, beastsAlive, openGallery, BEAST, startQuimera, gtex };
 
+
+  // ---------------------------------------------------------------- 2.4.7: sem o Salão da Memória e sem as 6 memórias (capítulo V)
+  // quem tentar ir para o salão (ou para uma memória) vai para o Caminho dos Deuses; depois de Ares no Olimpo, o epílogo começa ali mesmo
+  const NO_MEM_SCENES = ['Sala_info', 'memoria_maratona', 'memoria_salamina', 'memoria_partenon', 'memoria_teatro', 'memoria_assembleia', 'memoria_pireu'];
+  function endingNow(rs) {
+    if (AGE._ending) return;
+    const p = rs.getObjects('Gladiador')[0];
+    LS.del('save'); LS.set('completed', true);
+    try { p.getBehavior('PlatformerObject').ignoreDefaultControls(true); } catch (e) {}
+    try { Music.play('fim'); SFX.victory(); } catch (e) {}
+    AGE._ending = true; UI.fade.style.opacity = 1;
+    setTimeout(() => { UI.fade.style.opacity = 0; startEnding(rs, 9); }, 1200);
+  }
+  ['replaceScene', 'pushScene'].forEach((fn) => {
+    const orig = RS[fn]; if (!orig) return;
+    RS[fn] = function (rs, name, ...rest) {
+      if (NO_MEM_SCENES.indexOf(name) !== -1) {
+        if (realmDone('olimpo')) { endingNow(rs); return; }
+        try { saveProgress(rs, 'caminho_deuses', { notify: false }); } catch (e) {}
+        name = 'caminho_deuses';
+      }
+      return orig.call(this, rs, name, ...rest);
+    };
+  });
+  // os pergaminhos que vinham das memórias abrem no Caminho dos Deuses
+  CODEX.forEach((c) => { if (/mem[óo]ria|Salão/i.test(c.how || '')) c.how = 'Chegue ao Caminho dos Deuses.'; });
+  // conquistas e bestiário que só existiam no salão e nas memórias
+  for (let i = ACH.length - 1; i >= 0; i--) if (ACH[i].id === 'mem' || ACH[i].id === 'philo') ACH.splice(i, 1);
+  for (let i = BEST.length - 1; i >= 0; i--) { const sc = BEST[i].sc || []; if (sc.length && sc.every((s) => NO_MEM_SCENES.indexOf(s) !== -1)) BEST.splice(i, 1); }
+  GAL.forEach((sec) => { for (let i = sec[1].length - 1; i >= 0; i--) if (sec[1][i][0] === 'bg_salao') sec[1].splice(i, 1); });
 
   // ================================================================ MAIN LOOP HOOKS
   gdjs.registerRuntimeScenePreEventsCallback(function (rs) {

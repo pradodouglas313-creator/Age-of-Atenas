@@ -1,4 +1,4 @@
-AGE OF ATENAS - versão 2.4.6 — A IRA DOS DEUSES
+AGE OF ATENAS - versão 2.4.7 — A IRA DOS DEUSES
 =============================================
 
 Como jogar: extraia a pasta inteira e abra "Jogo_atenas2.exe".
@@ -21,6 +21,14 @@ CONTROLES — CELULAR (botões na tela)
 PAUSA · MAPA · BOLSA. Gire o celular para jogar deitado.
 
 Controle (gamepad): A pula, X lança, RB arco, LB escudo, Y inventário, Back mapa, Start pausa.
+
+O QUE MUDOU NA 2.4.7
+--------------------
+SAIU O CAPÍTULO "A MEMÓRIA DE ATENAS": o Salão da Memória, as pedras com a história, a Prova de
+  Sócrates e as 6 memórias (Maratona, Salamina, Partenon, Teatro, Assembleia e Pireu).
+  Depois de vencer Ares no templo, o jogo vai direto para O Caminho dos Deuses (agora capítulo V).
+  Depois de vencer Ares no Olimpo, o epílogo começa logo em seguida.
+  Os capítulos seguintes subiram um número. Os pergaminhos de história abrem no Caminho dos Deuses.
 
 O QUE MUDOU NA 2.4.6
 --------------------
