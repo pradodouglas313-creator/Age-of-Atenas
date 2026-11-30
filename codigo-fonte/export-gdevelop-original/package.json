@@ -1,0 +1,11 @@
+{
+  "name": "jogo_95atenas2",
+  "main": "main.js",
+  "productName": "Jogo_atenas2",
+  "description": "Jogo_atenas2",
+  "author": "",
+  "version": "1.0.0",
+  "dependencies": {
+    "@electron/remote": "2.1.2"
+  }
+}

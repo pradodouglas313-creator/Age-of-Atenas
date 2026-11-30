@@ -1,0 +1,313 @@
+AGE OF ATENAS - versão 2.4.6 — A IRA DOS DEUSES
+=============================================
+
+Como jogar: extraia a pasta inteira e abra "Jogo_atenas2.exe".
+
+CONTROLES — COMPUTADOR
+----------------------
+A / D ou setas ............ andar
+W ou Espaço ............... pular
+J ou clique esquerdo ...... atacar com a lança (o herói vira para o lado do mouse)
+Clique direito, F ou L .... atirar com o arco
+Q ou S (segurar) .......... escudo
+E ......................... falar / entrar / pegar (também ataca, como no jogo original)
+Enter ..................... avançar diálogo
+R ........................ poder divino (Escudo de Atena / Relâmpago Supremo)
+Tab inventário · M mapa · Esc pausa · F11 tela cheia
+
+CONTROLES — CELULAR (botões na tela)
+------------------------------------
+◀ ▶ andar · PULAR · LANÇA · ARCO · ESCUDO (segurar) · OK (falar, entrar, avançar)
+PAUSA · MAPA · BOLSA. Gire o celular para jogar deitado.
+
+Controle (gamepad): A pula, X lança, RB arco, LB escudo, Y inventário, Back mapa, Start pausa.
+
+O QUE MUDOU NA 2.4.6
+--------------------
+MEMÓRIA DO PARTENON: a obra, Fídias, Péricles, os trabalhadores, a carroça e a corrida das tochas
+  estavam desenhados acima da rua, deixando um vão embaixo. Agora ficam no chão, na altura do Nikias.
+
+O QUE MUDOU NA 2.4.5 — PERSONAGENS DO GDD
+-----------------------------------------
+Os personagens enviados voltaram a aparecer no jogo com a arte do GDD, como na 2.4.2:
+  Leandros, Sócrates, Ágata, Dafne, Hermon, Teano, Brontes, o soldado, Caronte, Péricles,
+  Fídias e Temístocles — na altura normal dos moradores (perto da altura do Nikias).
+
+O QUE MUDOU NA 2.4.4 — CENÁRIOS
+--------------------------------
+CENÁRIOS DO GDD: as imagens pequenas foram ampliadas mantendo o mesmo desenho e as mesmas cores
+  (sem o quadriculado de antes) — Caminho dos Deuses, Arena, Lícia e todos os reinos.
+CHÃO E PLATAFORMAS: deixaram de ser blocos lisos. Usam o calçamento de pedra original do jogo,
+  com a cor de cada região (Labirinto, Hades, Poseidon, Olimpo, Arena, Lícia), e a grama com
+  terra original nos reinos de Ártemis e Afrodite.
+DECORAÇÃO: as pedras gregas com inscrições (arte original do jogo) aparecem nos reinos.
+NIKIAS: ganhou sombra no chão, para não parecer flutuar sobre o cenário.
+Fases, história, missões, controles e combate: sem mudanças.
+
+O QUE MUDOU NA 2.4.3 — CORREÇÕES VISUAIS
+----------------------------------------
+MORADORES: voltaram aos quadros reais de cada direção (parado de frente; andando para a direita
+  e para a esquerda com 3 quadros), no tamanho original. Nada de "deslizar" com a imagem de frente.
+  A arte do GDD dos moradores fica nos retratos dos diálogos e na Galeria.
+CENÁRIOS: uma única imagem por região, na proporção original — sem espelhar, sem repetir templos,
+  sem esticar. As decorações desenhadas pelo jogo (morros, nuvens, ondas, templo cinza da Medusa,
+  halos das tochas do Hades) não aparecem mais por cima do cenário do GDD.
+PIXEL ART nítida (sem borrão) em personagens, criaturas, itens e cenários.
+CRIATURAS: quadros recortados sem cortar cabeça ou patas; efeitos alinhados com a arte
+  (fogo da Quimera sai da boca, veneno sai da serpente da cauda, brilho do Cérbero e da Medusa).
+  Corrigida a Quimera, que não aparecia.
+História, missões, controles, recompensas e progressão: sem mudanças.
+
+O QUE MUDOU NA 2.4 — A ARTE DO GDD E DO PACOTE DE SPRITES
+---------------------------------------------------------
+PERSONAGENS: Leandros, Hermon, Sócrates, Ágata, Dafne, Teano, Brontes, Dêmos, Caronte,
+  Péricles, Fídias e Temístocles com a arte nova nos retratos e na Galeria. Glaukê com o desenho novo.
+RETRATOS nos diálogos e nas cenas: Atena, Zeus, Ares, Poseidon, Hades, Ártemis, Afrodite,
+  Hermes, Hefesto, Hera, Ariadne, Eros e os moradores.
+CRIATURAS ANIMADAS (8 quadros: parado, andar, preparo, ataque, dano, derrota): Minotauro,
+  Cérbero, Medusa (agora com cauda de serpente e raio), Talos, Quimera e as harpias.
+INIMIGOS NOVOS nos reinos: lobos e centauros arqueiros (Ártemis), cães do Hades e esqueletos
+  (Submundo), piratas e górgonas (Poseidon — fique de COSTAS quando os olhos brilharem),
+  hoplitas encantados e soldados corrompidos (Afrodite). Na Arena: espartanos, arqueiros,
+  piratas, ciclopes e mais.
+CAPÍTULO EXTRA — AS MONTANHAS DA LÍCIA (portal no fim do Caminho dos Deuses): lobos,
+  arqueiros, centauro, CICLOPE e a QUIMERA (fogo, salto e veneno). Prêmio: +2 pontos e 150 dracmas.
+CAMINHO DOS DEUSES: HERA (premia as missões dos reinos) e HEFESTO (forja: +1 de Força, até 3x).
+  Os artefatos aparecem dentro dos portais (acesos quando você já os ganhou).
+CENÁRIOS: os fundos de cada reino usam as pinturas do GDD (Labirinto, Submundo, Costa e
+  Domínio de Poseidon, Bosque, Jardim de Afrodite, Olimpo, Arena de Ares, Arena dos Heróis...).
+  Na luta final, o fundo muda para a Arena de Ares.
+FASE 2 DOS DEUSES: Poseidon vira POSEIDON CORROMPIDO e Hades mostra a FORMA SOMBRIA.
+GALERIA DE ARTE (menu de pausa): personagens, deuses, criaturas, itens e cenários.
+BESTIÁRIO: agora com 30 criaturas e a arte nova. Conquistas novas: Belerofonte,
+  Favor de Hera e Arma divina.
+
+O QUE MUDOU NA 2.3 — MELHORIAS DO DOCUMENTO DE DESIGN (GDD)
+-----------------------------------------------------------
+ALTARES DE HÉSTIA (checkpoints): cada reino tem 2 altares. Encoste para acender a chama
+  (+1 coração). Se cair, escolha "Voltar ao altar" em vez de repetir o reino inteiro.
+CHEFES: ao começar a luta, o chefe é apresentado com nome e objetivo; na metade da vida
+  aparece o aviso "FASE 2". Se cair durante a luta, "Tentar o chefe de novo" recomeça
+  só a batalha, no começo da arena.
+DICAS NA DERROTA: agora falam da fase ou do chefe em que você caiu.
+BOTÃO PODER: mostra a recarga (contagem e preenchimento) e a duração da Égide.
+  No computador aparece um indicador "R • PODER" no canto inferior esquerdo.
+OPÇÕES (no menu de pausa): música, efeitos, tremor de tela (normal/reduzido/desligado),
+  clarões na tela, texto grande, botões na tela e tela cheia.
+BESTIÁRIO (no menu de pausa): 22 criaturas e chefes, com "como vencer" e uma curiosidade
+  de história ou mitologia. Nova conquista: Naturalista.
+CORREÇÃO (2.2.1): os alvos de Ártemis ficam na altura da flecha e também aceitam a lança;
+  a seta verde aponta os alvos que faltam.
+
+O QUE MUDOU NA 2.2 — GRANDE ATUALIZAÇÃO
+---------------------------------------
+PERSONAGENS: cada personagem agora tem visual próprio em pixel art (Sócrates, Ágata, Dafne,
+  Hermon, Brontes, Dêmos, Teano, Ariadne, Caronte, Fídias, Péricles, Hermes, cidadãos...).
+  Moradores com missão mostram "!" (missão nova) ou "?" (pode entregar).
+CENÁRIOS: fundos com profundidade (camadas que se movem), clima e luz em cada lugar
+  (névoa, brasas, chuva, folhas, raios de sol). Ânforas quebráveis com moedas e frutas.
+DESAFIOS NOVOS:
+  * HARPIAS voadoras (mergulham em você: flechas ou lança na hora do mergulho).
+  * ESQUELETOS ARQUEIROS no Submundo (use o escudo).
+  * CÉRBERO, o cão de três cabeças: mini-chefe no meio do Submundo.
+  * A ARENA DOS HERÓIS (portal laranja no Caminho dos Deuses): 10 ondas com recorde,
+    harpias nas ondas 4, 7 e 9 e o gigante de bronze TALOS na 10ª.
+MISSÕES NOVAS:
+  * Uma missão em cada reino (+1 ponto de atributo cada): os jovens de Atenas (Labirinto),
+    os filhotes da corça (Ártemis), as almas perdidas (Hades), as flechas de Eros (Afrodite)
+    e as pérolas de Anfitrite (Poseidon).
+  * As cartas de Hermes: entregue 3 cartas e ganhe as SANDÁLIAS ALADAS (pulo duplo!).
+  * RASTREADOR DE MISSÃO: mostra no topo a missão ativa e a distância, com uma seta verde
+    sobre o herói apontando o caminho. Tudo aparece também no Diário (menu de pausa).
+CELULAR: os botões somem durante as cenas (PAUSA continua pulando a cena), a barra de vida
+  dos chefes fica no topo (não cobre mais o herói) e o minimapa ficou maior.
+
+O QUE MUDOU NA 2.1 — OS DEUSES DO OLIMPO
+----------------------------------------
+- Deuses com os desenhos novos: Poseidon, Hades, Atena, Zeus, Afrodite e Ártemis.
+- 2 reinos novos (agora são 5 artefatos para abrir o Olimpo):
+  * O BOSQUE DE ÁRTEMIS: floresta à luz da lua, alvos para acertar com flechas, caçadores.
+    Chefe Ártemis: Flecha Precisa, Chuva de Flechas, Salto Ágil, a corça sagrada e a
+    MARCA DA CAÇA (segure o escudo!). Prêmio: Arco de Ártemis (3 flechas por tiro).
+  * O JARDIM DE AFRODITE: rosas, pombas e guardas encantados. Chefe Afrodite: Flores
+    (deixam lento), Beijo Encantado (puxa você até ela), Aura do Amor (ela se cura — ataque
+    para interromper) e Encanto Divino. Prêmio: Cinto de Afrodite (cura 1 coração a cada 20 s).
+- Hades refeito: Correntes que prendem, Esfera Sombria, Invocar Mortos e o DOMÍNIO DAS ALMAS.
+- Poseidon refeito: Tridente rasteiro (pule), Onda Gigante, Redemoinho que puxa e TSUNAMI.
+- Novo: JULGAMENTO DE ZEUS no Olimpo, antes de Ares: Raios, Tempestade, Salto Divino e
+  RELÂMPAGO SUPREMO. Vencendo, Zeus luta ao seu lado contra Ares.
+- PODERES DIVINOS (tecla R ou botão PODER):
+  * Escudo de Atena (resolva o enigma de Atena): 4 s sem levar dano.
+  * Relâmpago Supremo (vença Zeus): raios em todos os inimigos da tela.
+- Atena aparece com o desenho novo no Caminho dos Deuses.
+
+O QUE MUDOU NA 2.0 — A IRA DOS DEUSES
+-------------------------------------
+Depois do Salão da Memória a aventura continua: Ares fugiu para o Olimpo.
+No CAMINHO DOS DEUSES, Atena explica a missão: achar 3 artefatos divinos.
+
+Capítulo VII  — O LABIRINTO DO MINOTAURO: fio de Ariadne, lanças no chão, machados
+                pendulares, alavancas e portões. Chefe: Minotauro (pule ou levante o
+                escudo quando ele investir!). Prêmio: Raio de Zeus -> Espada de Zeus.
+Capítulo VIII — O REINO DE HADES: Caronte, almas penadas, esqueletos. Chefe: Hades
+                (esferas sombrias, colunas de fogo azul). Prêmio: Elmo das Trevas (+2 corações dourados).
+Capítulo IX   — O PODER DE POSEIDON: guerreiros do mar, MEDUSA (vire de costas quando
+                os olhos brilharem!) e POSEIDON gigante saindo do mar (ondas, tridente).
+                Prêmio: Tridente (flechas com dano dobrado).
+Capítulo X    — A GUERRA DO OLIMPO: batalha final contra Ares. Depois, o final.
+
+EVOLUÇÃO: ganhe XP derrotando inimigos, abrindo baús, completando missões e fases.
+A cada nível, 1 ponto para Força, Vida (corações dourados), Defesa ou Velocidade.
+Menu de pausa > Evolução: distribua pontos e troque de arma.
+DRACMAS e LOJA: fale com Ágata na Ágora (mel e figos, Escudo de ouro, Lança de Atena).
+ARMAS: lança de hoplita, Espada de bronze (ferreiro), Lança de Atena (loja), Espada de Zeus.
+BAÚS escondidos na vila, no porão, no templo e nos reinos (8 no total).
+MISSÕES NOVAS NA VILA: Brontes, o ferreiro (cobre, estanho e carvão); Ágata (pegue o
+ladrão); Dêmos, da guarda (expulse os espartanos); Teano, a sacerdotisa (ache o Paládio
+no templo); e o enigma de Atena no Caminho dos Deuses.
+CONQUISTAS: 16 troféus no menu de pausa.
+Versão do celular: agora carrega só as imagens da fase atual (corrige a tela preta).
+
+O QUE MUDOU NA 1.8 — MUITO MAIS ATENAS (3 MEMÓRIAS NOVAS + PERGAMINHOS)
+-----------------------------------------------------------------------
+Agora são 6 portais no Salão da Memória. O final abre depois das 6 memórias.
+
+IV. O TEATRO DE DIONÍSIO (430 a.C.)
+    - Festa das Grandes Dionísias, teatro lotado. Em cada cena, corra até a máscara certa:
+      TRAGÉDIA ou COMÉDIA (Édipo Rei, As Aves, Antígona, Lisístrata, Medeia, As Rãs...).
+    - A partir da 4ª cena o público joga figos e azeitonas. Desvie!
+V.  A ASSEMBLEIA NA PNYX (443 a.C.)
+    - Converse com 9 moradores da Ágora e decida quem pode votar: cidadãos, mulheres,
+      metecos, escravizados e crianças (cada resposta explica o porquê).
+    - Leve os cidadãos à colina da Pnyx, defenda a Assembleia dos partidários da tirania
+      e vote: o Partenon, o pagamento dos jurados da Helieia e um ostracismo de verdade.
+VI. O PORTO DO PIREU (440 a.C.)
+    - Leve azeite, cerâmica e prata de Láurion ao navio certo (Egito, Sicília, Mar Negro...)
+      antes do tempo acabar e ganhe "corujas" de prata. Depois, afunde os navios piratas.
+
+PERGAMINHOS DE ATENAS (menu de pausa): 22 textos sobre a história de Atenas — onde fica,
+o mito de Atena e Poseidon, períodos, democracia, Eclésia/Bulé/Helieia, quem votava,
+sociedade, economia, Pireu, educação, filósofos, monumentos, teatro, deuses, guerras,
+Atenas x Esparta, declínio, Atenas hoje, linha do tempo e a herança de Atenas.
+Eles vão sendo liberados conforme você joga.
+
+A PROVA DE SÓCRATES: depois das 6 memórias, Sócrates espera no fim do Salão com 10
+perguntas sobre Atenas. Acerte 7 para ganhar o título "Filósofo de Atenas" e os últimos
+pergaminhos. O final ganhou slides sobre o que aconteceu depois (Queroneia, Alexandre,
+Roma) e sobre Atenas hoje.
+
+O QUE MUDOU NA 1.7 — PARTENON REFEITO + TELA DO CELULAR
+------------------------------------------------------
+- Fase do Partenon refeita do zero:
+  * A obra agora é grande e fica no paredão da Acrópole; as colunas sobem tambor por tambor.
+  * A carroça de mármore (com boi) fica perto: nada de andar a cidade inteira 6 vezes.
+  * Cada viagem tem um desafio: tambores rolando (pule!), ladrões de mármore e, no fim, os dois juntos.
+  * Minijogo de encaixe: aperte E / OK quando o ponteiro estiver no dourado ("PERFEITO!").
+  * Seta e distância mostram para onde ir; o progresso fica salvo se você morrer.
+  * Templo pronto todo pintado (azul, vermelho e ouro), como era de verdade.
+  * Nova corrida das tochas da Panateneia, ao pôr do sol: pule as barreiras, os rivais também tropeçam.
+- Celular / telas baixas: botões não ficam mais um em cima do outro; PAUSA, MAPA e BOLSA no topo;
+  painéis do arco e do escudo não se sobrepõem; menu de pausa em duas colunas; textos menores.
+- O céu cobre a tela inteira em telas largas (antes aparecia um pedaço cinza).
+- Nas fases de memória o aviso de tarefa substitui o painel de objetivo (sem textos encavalados).
+
+O QUE MUDOU NA 1.6 — O JOGO FICOU MAIOR (HISTÓRIA REAL DE ATENAS)
+-----------------------------------------------------------------
+No Salão da Memória agora há 3 PORTAIS DE LUZ. Cada um leva Nikias a viver um momento
+verdadeiro da história de Atenas. O final só abre depois das 3 memórias.
+
+I.  MARATONA (490 a.C.)
+    - Lute ao lado dos hoplitas atenienses contra 3 ondas de persas e arqueiros.
+    - Depois, CORRA até Atenas antes do tempo acabar (pule as pedras, desvie das flechas)
+      e grite "Nenikékamen!" — a história do mensageiro que deu origem à maratona.
+II. SALAMINA (480 a.C.)
+    - Defenda o convés da trirreme de Temístocles: atire com o arco nos navios persas
+      antes que eles abordem e derrube os soldados que pularem no barco.
+III. O PARTENON (447 a.C.)
+    - Ajude Péricles e Fídias a construir o Partenon: carregue 6 blocos de mármore (E/OK)
+      até a obra e veja as colunas subirem. Cuidado com os ladrões!
+    - Depois, vença a corrida dos Jogos Panatenaicos e ganhe a ânfora de azeite sagrado.
+
+Também: fatos históricos em cada fase, checkpoint na corrida, dificuldade afeta tempo e
+velocidade dos rivais, as memórias ficam salvas, novo slide e estatística no final.
+
+O QUE MUDOU NA 1.5 — MAIS HISTÓRIA
+----------------------------------
+- Leandros, o guerreiro, agora tem nome e é o mentor de Nikias (o pai de Nikias lutou com ele em Maratona).
+- Mistério no porão: junto ao capacete há um pergaminho espartano assinado "A."... quem será?
+- Nova cena "A Noite Antes da Batalha": fogueiras na Ágora, Leandros e Hermon contam por que
+  Ares odeia Atena (a guerra de Troia). É preciso falar com Leandros antes de ir ao templo.
+- Atena revela quem era o "A." e dá dicas na luta contra Ares e no Salão da Memória.
+- 3 missões secundárias com recompensa:
+  * As perguntas de Sócrates (quiz sobre Atenas) -> o arco recarrega mais rápido.
+  * A corujinha de Dafne (ache a Glaukê perto do templo) -> ela vira sua companheira e voa até as dracmas.
+  * O desafio de Hermon (bloqueie 3 golpes com o escudo) -> o escudo se recupera 2x mais rápido.
+- Diário de missões no menu de pausa.
+- Epílogo novo "O que aconteceu depois", contando o destino de cada personagem conforme suas escolhas.
+
+O QUE MUDOU NA 1.4
+------------------
+- Controles separados no computador: lança no J / clique esquerdo, arco no clique direito,
+  escudo no Q ou S. O E agora serve principalmente para falar, entrar e pegar.
+- Os botões de toque aparecem sozinhos quando você toca na tela e somem quando usa o teclado
+  (dá para fixar em "Sempre" ou "Nunca" em Controles).
+- Tela de CONTROLES na tela inicial (tecla C) e no menu de pausa.
+- Escolha de dificuldade ao começar: Fácil, Normal ou Difícil.
+- Na página do navegador aparece "Clique para jogar" para o teclado funcionar.
+
+O QUE MUDOU NA 1.3
+------------------
+- História em 5 capítulos + epílogo. O herói agora tem nome: Nikias, um jovem hoplita.
+  I. O Capacete Perdido  II. A Invasão  III. O Templo de Atena  IV. O Deus da Guerra  V. A Memória de Atenas
+- Abertura nova, revelação do capitão espartano (foi Ares quem mandou a invasão),
+  Atena fala com Nikias no templo e dá a bênção da Égide (escudo passa a aguentar 5 golpes).
+- Ares conversa antes, durante e depois da luta.
+- Moradores na vila com quem dá para conversar: Sócrates, a mercadora Ágata, o velho hoplita Hermon e a menina Dafne.
+- 8 Dracmas da Coruja escondidas (vila, casa, porão, templo, arena e salão), cada uma com uma curiosidade.
+- Final novo: epílogo animado na Acrópole ao pôr do sol, coroa de oliveira, final especial
+  se você achar todas as dracmas e ler todas as histórias, créditos e a "Crônica de Nikias"
+  com tempo, espartanos, flechas, bloqueios, quedas e título (Defensor, Herói ou Lenda de Atenas).
+- O menu de pausa mostra o capítulo atual e o seu progresso.
+
+O QUE MUDOU NA 1.2
+------------------
+- Som: reverb por ambiente, harpa/lira nova na música, sons de ambiente (pássaros, vento,
+  fogo, goteiras), batimento cardíaco com pouca vida e volume ajustável (Música e Efeitos).
+- Texto: nova caixa de diálogo com retrato, nome e efeito de digitação; conversa com o guerreiro
+  reescrita; avisos "[E] ..." agora aparecem sobre o personagem; as pedras do Salão da Memória
+  viram placas legíveis com título.
+- Cutscenes: abertura da história, entrega do arco, invasão espartana, entrada do templo,
+  apresentação do Ares, vitória e chegada ao Salão. Esc pula, Enter avança.
+- Tela de morte: dessaturação e câmera lenta ao morrer, tela nova com local da queda,
+  número de tentativas, dicas e botões "Tentar de novo" / "Menu principal".
+- Mapa: tecla M abre o Mapa de Atenas com o caminho da aventura e a rua da vila
+  (inimigos, maçãs, você); minimapa no topo da tela na vila.
+- Arco: o guerreiro entrega o Arco de Maratona ao receber o capacete. Tecla F atira flechas
+  (contra espartanos e contra o Ares). Capitães e o Ares às vezes bloqueiam com o escudo.
+
+O QUE MUDOU NA 1.1
+------------------
+Correções
+- O capacete do inventário era recriado a cada quadro (milhares de objetos, o jogo ficava lento).
+- A morte na vila só era detectada encostado na porta da casa.
+- A tela "Você morreu" disparava duas trocas de cena ao mesmo tempo; agora volta para a fase onde você morreu.
+- Falar com o guerreiro durante o diálogo reiniciava a conversa e duplicava a caixa de texto.
+- O ataque do Ares empilhava centenas de timers e ficava com ritmo caótico.
+- A câmera mostrava a área vazia fora do cenário.
+- Era possível pular a missão e ir direto para o templo.
+- O texto "[E] Pegar capacete" ficava na tela depois de pegar o capacete.
+- A pilha de cenas crescia a cada porta (vazamento de memória).
+- A Sala de informações não tinha fim.
+
+Novidades
+- Música e efeitos sonoros para todas as cenas (o jogo não tinha som).
+- Os soldados espartanos (que já tinham animações, mas nunca apareciam) invadem a cidade depois da missão.
+  Eles atacam com aviso (piscam antes do golpe); os capitães são maiores, mais fortes e não param de atacar quando apanham.
+- Ares tem uma nova luta: chuva de flechas com aviso nas colunas, golpe de lança na área vermelha
+  e uma segunda fase "furiosa" com metade da vida.
+- Maçãs que recuperam 3 corações (na cidade e no chefe quando a vida está baixa).
+- Painel de objetivo no canto da tela mostrando sempre o que fazer.
+- Menu de pausa, salvamento automático e botão "Continuar" na tela inicial.
+- Transições com fade, tremor de tela, partículas, impacto ao acertar, piscar de invencibilidade após dano.
+- Tela final com o número de histórias de Atenas que você leu.
+- Suporte a WASD e controle.
