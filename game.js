@@ -27268,6 +27268,56 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     if (S.t >= 0.4) { const r = (S.t - 0.4) * 2600, al = Math.max(0, 1 - (S.t - 0.4) / 0.7); g.lineStyle(10 * s / SD_SIZE, 0xffd36a, al); g.drawEllipse(x, y - 30 * s, r, r * 0.45); g.lineStyle(4 * s / SD_SIZE, 0xffffff, al); g.drawEllipse(x, y - 30 * s, r * 0.8, r * 0.36); }
   }
 
+  // ---------------------------------------------------------------- 2.5.2: pulo melhor
+  // pulo mais alto e mais firme (sobe rápido, desce rápido), toque curto já dá um pulo bom,
+  // tempo de tolerância na beirada e pulo "guardado" quando aperta um pouco antes de pousar.
+  const JP = { js: 800, gu: 1200, gf: 1700, mf: 950, coyote: 0.1, buf: 0.13 };
+  function jumpFeel(rs, input) {
+    const st = rs.__age, p = player(rs); if (!p) return false;
+    const pf = p.getBehavior('PlatformerObject'); if (!pf) return false;
+    const dt = Math.min(0.05, rs.getTimeManager().getElapsedTime() / 1000);
+    // física: só mexe quando os valores são os padrão do herói (não atrapalha água, voo, cenas especiais)
+    const js = pf.getJumpSpeed();
+    if (js === 600) pf.setJumpSpeed(JP.js); else if (js === 560) pf.setJumpSpeed(Math.round(JP.js * 560 / 600));
+    if (pf.getMaxFallingSpeed() === 700) pf.setMaxFallingSpeed(JP.mf);
+    const g = pf.getGravity(), onFloor = pf.isOnFloor();
+    if (g === 1000 || g === JP.gu || g === JP.gf) {
+      const want = !onFloor && pf.getCurrentFallSpeed() - pf.getCurrentJumpSpeed() > 0 ? JP.gf : JP.gu;
+      if (g !== want) pf.setGravity(want);
+    }
+    // ajudas de controle
+    if (onFloor) { st.jfAir = 0; st.jfJumped = false; } else st.jfAir = (st.jfAir || 0) + dt;
+    if (pf.isJumping()) st.jfJumped = true;
+    const free = !(st.cut || st.dlg || st.dead || st.quiz || st.locked) && !pf.shouldIgnoreDefaultControls();
+    if (!free) { st.jfBuf = 0; return false; }
+    const pressed = input.wasKeyJustPressed(32) || input.wasKeyJustPressed(38);
+    if (st.jfBuf > 0) {
+      st.jfBuf -= dt;
+      if (onFloor && !pf.isJumping()) { st.jfBuf = 0; pf.setCanJump(); pf.simulateJumpKey(); st.jfJumped = true; return true; }
+    }
+    if (!pressed) return false;
+    // toque rápido no chão: garante o pulo mesmo se o dedo soltou antes do quadro seguinte (celular lento)
+    if (onFloor) { if (!pf.isJumping()) { pf.simulateJumpKey(); st.jfJumped = true; } return true; }
+    if (!pf.isJumping() && !st.jfJumped && st.jfAir <= JP.coyote) { pf.setCanJump(); pf.simulateJumpKey(); st.jfJumped = true; return true; }
+    return 'air';
+  }
+  // depois dos eventos: o arco do pulo inteiro usa o sprite de pulo, como antes (o de queda fica para quedas de beirada)
+  function jumpPost(rs) {
+    const st = rs.__age, p = player(rs); if (!st || !p) return;
+    const pf = p.getBehavior('PlatformerObject'); if (!pf) return;
+    const onFloor = pf.isOnFloor();
+    if (!onFloor && st.jfJumped && p.getAnimationName() === 'cair') p.setAnimationName('pulo');
+  }
+  { const dj = doubleJumpTick;
+    doubleJumpTick = function (rs, input) {
+      if (!AGE._jfPost) { AGE._jfPost = 1; gdjs.registerRuntimeScenePostEventsCallback((r2) => { try { jumpPost(r2); } catch (e) { if (!AGE._jpErr) { AGE._jpErr = 1; console.warn('jumpPost', e); } } }); }
+      let r = false; try { r = jumpFeel(rs, input); } catch (e) { if (!AGE._jfErr) { AGE._jfErr = 1; console.warn('jump', e); } }
+      if (r === true) return;
+      const st = rs.__age, had = st.dj;
+      dj(rs, input);
+      if (r === 'air' && st.dj === had) st.jfBuf = JP.buf;
+    }; }
+
   // ================================================================ MAIN LOOP HOOKS
   gdjs.registerRuntimeScenePreEventsCallback(function (rs) {
     const first = !rs.__age;

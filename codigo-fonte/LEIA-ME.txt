@@ -1,4 +1,4 @@
-AGE OF ATENAS - versão 2.5.1 — A IRA DOS DEUSES
+AGE OF ATENAS - versão 2.5.2 — A IRA DOS DEUSES
 ===============================================
 
 Como jogar: extraia a pasta inteira e abra "Jogo_atenas2.exe".
@@ -21,6 +21,18 @@ CONTROLES — CELULAR (botões na tela)
 PAUSA · MAPA · BOLSA. Gire o celular para jogar deitado.
 
 Controle (gamepad): A pula, X lança, RB arco, LB escudo, Y inventário, Back mapa, Start pausa.
+
+O QUE MUDOU NA 2.5.2 — PULO MELHOR
+----------------------------------
+O pulo do Nikias ficou mais alto e mais firme:
+  - pulo completo cerca de 1/3 mais alto; um toque rápido já pula tanto quanto o pulo cheio antigo;
+  - sobe rápido e cai rápido (menos "flutuante"), mas fica no ar pelo menos o mesmo tempo de antes,
+    então nenhum buraco ficou mais difícil de atravessar;
+  - toque rápido no PULAR nunca se perde, mesmo com o celular lento;
+  - dá para pular logo depois de sair da beirada (tolerância de 0,1 s);
+  - apertar PULAR um pouquinho antes de pousar já faz o próximo pulo sair na hora;
+  - o pulo inteiro usa o sprite original de pulo (o de queda fica só para quedas de beirada).
+Sprites, controles e o resto do combate não mudaram.
 
 O QUE MUDOU NA 2.5.1 — O PODER DO SEMIDEUS
 ------------------------------------------
