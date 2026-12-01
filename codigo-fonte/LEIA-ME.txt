@@ -1,4 +1,4 @@
-AGE OF ATENAS - versão 2.4.7 — A IRA DOS DEUSES
+AGE OF ATENAS - versão 2.5 — A IRA DOS DEUSES
 =============================================
 
 Como jogar: extraia a pasta inteira e abra "Jogo_atenas2.exe".
@@ -21,6 +21,17 @@ CONTROLES — CELULAR (botões na tela)
 PAUSA · MAPA · BOLSA. Gire o celular para jogar deitado.
 
 Controle (gamepad): A pula, X lança, RB arco, LB escudo, Y inventário, Back mapa, Start pausa.
+
+O QUE MUDOU NA 2.5 — NIKIAS SEMIDEUS
+------------------------------------
+Depois de reunir os 5 artefatos divinos, Nikias pode despertar o poder dos deuses:
+  tecla T (ou botão DEUS no celular). Ele se transforma (aura e coluna de luz dourada),
+  fica na forma de semideus por 20 segundos e depois volta ao normal (recarga de 45 s).
+  Na forma divina: sprites próprios da prancha "Nikias – Forma de Semideus" (parado, andar,
+  pulo, queda/aterrissagem, combo de 3 golpes de lança, defesa, dano, transformação),
+  25% maior que os outros personagens, aura e partículas douradas, e os poderes de Zeus e
+  Atena sem tempo de recarga.
+O Nikias normal continua exatamente igual ao da 2.4.6. Controles, física e hitbox não mudam.
 
 O QUE MUDOU NA 2.4.7
 --------------------

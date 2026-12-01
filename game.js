@@ -26563,7 +26563,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     if (!st.pShadow244) { const g = new PIXI.Graphics(); g.beginFill(0x000000, 0.3); g.drawEllipse(0, 0, 50, 10); g.endFill(); fxLayer(rs).addChild(g); st.pShadow244 = g; }
     const g = st.pShadow244; let on = true;
     try { on = p.getBehavior('PlatformerObject').isOnFloor(); } catch (e) {}
-    g.visible = !p.isHidden() && p.getOpacity() > 40;
+    g.visible = !p.isHidden() && (p.getOpacity() > 40 || !!st.sd);
     g.x = p.getCenterXInScene(); g.y = p.getY() + p.getHeight() - 3; g.zIndex = p.getZOrder() - 1;
     g.scale.set(p.getWidth() / 130, p.getWidth() / 130); g.alpha = on ? 1 : 0.3;
   }
@@ -27008,6 +27008,7 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
     try { hubTick(rs, input); } catch (e) { if (!AGE._v25e2) { AGE._v25e2 = 1; console.warn('v25 hub', e); } }
     try { beastSpawnTick(rs); updateBeasts(rs, dt); } catch (e) { if (!AGE._v25e3) { AGE._v25e3 = 1; console.warn('v25 beasts', e); } }
     try { leandrosTick(rs); } catch (e) {}
+    try { sdTick(rs, input); if (!AGE._sdPost) { AGE._sdPost = 1; gdjs.registerRuntimeScenePostEventsCallback((r) => { try { sdRender(r); } catch (e) { if (!AGE._sdErr) { AGE._sdErr = 1; console.warn('semideus', e); } } }); } } catch (e) { if (!AGE._sdErr2) { AGE._sdErr2 = 1; console.warn('semideus', e); } }
     try { decoTick(rs); shadowTick(rs); } catch (e) { if (!AGE._v244e) { AGE._v244e = 1; console.warn('v244', e); } }
   }
   AGE._v25 = { spawnBeast, beastsAlive, openGallery, BEAST, startQuimera, gtex };
@@ -27042,6 +27043,112 @@ var gdjs;(function(i){i.PixiFiltersTools.registerFilterCreator("Scene3D::Hemisph
   for (let i = ACH.length - 1; i >= 0; i--) if (ACH[i].id === 'mem' || ACH[i].id === 'philo') ACH.splice(i, 1);
   for (let i = BEST.length - 1; i >= 0; i--) { const sc = BEST[i].sc || []; if (sc.length && sc.every((s) => NO_MEM_SCENES.indexOf(s) !== -1)) BEST.splice(i, 1); }
   GAL.forEach((sec) => { for (let i = sec[1].length - 1; i >= 0; i--) if (sec[1][i][0] === 'bg_salao') sec[1].splice(i, 1); });
+
+
+  // ---------------------------------------------------------------- 2.5: NIKIAS SEMIDEUS
+  // Conjunto SEPARADO de sprites (prancha "Nikias – Forma de Semideus"). O Nikias original não muda: nos movimentos normais
+  // ele continua com os quadros da 2.4.6. Depois dos 5 artefatos, a tecla T / botão DEUS transforma por 20 s.
+  // A física, a hitbox e os controles continuam os do Nikias original; só o desenho muda enquanto a forma divina dura.
+  const SD = {"parado":[[0,0,45,58,31.0,58],[47,0,43,59,29.0,59],[92,0,44,59,30.0,59],[138,0,48,59,32.0,59]],"andar":[[0,61,41,58,31.0,58],[43,61,37,58,25.5,58],[82,61,33,58,24.0,58],[117,61,36,58,26.0,58],[155,61,34,58,24.0,58],[191,61,36,58,26.0,58],[229,61,35,59,26.0,59],[266,61,41,59,28.0,59]],"pulo":[[0,122,36,47,25.0,47],[38,122,32,43,22.0,43],[72,122,30,48,23.0,48],[104,122,45,48,34.0,48]],"queda":[[0,172,40,45,24.0,45],[42,172,36,45,25.0,45],[80,172,42,48,25.0,48],[124,172,35,46,24.0,46]],"ataque":[[0,222,53,49,33.0,49],[55,222,44,46,25.0,46],[101,222,43,45,25.0,45],[146,222,46,46,25.0,46],[194,222,46,44,24.0,44],[242,222,55,51,40.0,51],[299,222,55,45,25.0,45],[356,222,61,45,27.0,45],[419,222,58,44,29.0,44],[479,222,46,45,26.0,45],[527,222,50,45,26.0,45],[579,222,52,44,22.0,44],[633,222,41,45,25.0,45]],"forte":[[0,275,45,43,29.0,43],[47,275,53,44,33.0,44],[102,275,68,45,37.0,45],[172,275,79,48,66.0,48],[253,275,55,46,32.0,46]],"defesa":[[0,325,36,45,24.0,45],[38,325,35,45,24.0,45],[75,325,31,45,20.0,45],[108,325,36,46,23.0,46]],"esquiva":[[0,373,42,41,29.0,41],[44,373,49,39,34.0,39],[95,373,51,43,40.0,43]],"dano":[[0,418,33,43,21.0,43],[35,418,28,42,17.0,42],[65,418,35,41,19.0,41],[102,418,29,43,16.0,43]],"transformar":[[0,463,42,58,30.0,58],[44,463,42,59,30.0,59],[88,463,48,59,35.0,59],[138,463,59,58,37.0,58],[199,463,64,59,34.0,59],[265,463,73,61,36.0,61],[340,463,78,61,43.0,61],[420,463,79,61,43.0,61]],"efeitos":[[0,526,75,36,37.5,36],[77,526,43,55,21.5,55],[122,526,59,58,29.5,58],[183,526,60,58,30.0,58]]};   // por animação: [x, y, largura, altura, pé-x, pé-y] no atlas gdd_semideus.png
+  const SD_TEX = {}, SD_DUR = 20, SD_CD = 45, SD_SIZE = 1.25;   // semideus: 25% maior que os outros personagens (só o desenho; a hitbox continua a mesma)
+  const SD_HITS = [[3, 4, 5, 6], [6, 7, 8, 9], [9, 10, 11, 12]];   // 3 golpes do combo da prancha
+  function sdTex(an, i) {
+    const k = an + ':' + i; if (SD_TEX[k]) return SD_TEX[k];
+    const base = gtex('semideus'); if (!base || !tvalid(base)) return null; const r = SD[an][i];
+    return (SD_TEX[k] = new PIXI.Texture(base.baseTexture, new PIXI.Rectangle(r[0], r[1], r[2], r[3])));
+  }
+  const sdReady = () => ART_KEYS.every((k) => realmDone(k));
+  function sdButton(show, label) {
+    const root = document.getElementById('age-touch'); if (!root) return;
+    let b = root.querySelector('.SDB');
+    if (!b) {
+      b = document.createElement('div'); b.className = 'tb act SDB'; b.textContent = 'DEUS';
+      b.style.cssText = 'right:calc(2.5vw + var(--u) * 3.55);bottom:calc(3vh + var(--u) * 1.12);width:calc(var(--u) * .95);height:calc(var(--u) * .95);background:rgba(200,150,30,.6);border-color:#ffe08a;font-size:calc(var(--u) * .2)';
+      const go = (e) => { e.preventDefault(); e.stopPropagation(); AGE._sdTap = true; b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 120); };
+      b.addEventListener('touchstart', go, { passive: false }); b.addEventListener('mousedown', go);
+      root.appendChild(b);
+    }
+    b.style.display = show ? 'flex' : 'none'; if (label && b.textContent !== label) b.textContent = label;
+  }
+  function sdFeet(p) { let m = -1e9; p.getHitBoxes().forEach((h) => h.vertices.forEach((v) => { if (v[1] > m) m = v[1]; })); return m; }
+  function sdEnd(rs, now) {
+    const st = rs.__age, S = st.sd; if (!S) return; const p = player(rs);
+    if (!now && S.phase !== 'out') { S.phase = 'out'; S.t = 0; return; }
+    [S.spr, S.aura, S.fx].forEach((o) => { if (o) o.destroy(); }); st.sd = null;
+    if (p) { p.setOpacity(255); if (S.locked && !st.cut && !st.dead) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(false); } catch (e) {} }
+    E().cdD = SD_CD;
+  }
+  function sdTick(rs, input) {
+    const st = rs.__age, e = E(), dt = st.dt || 0.016, name = rs.getName(), p = player(rs);
+    e.cdD = Math.max(0, (e.cdD || 0) - dt);
+    const can = sdReady() && ATK_SCENES.indexOf(name) !== -1 && p;
+    if (can && !e.sdIntro && !st.cut && !st.dlg) { e.sdIntro = 1; toast('NOVO PODER: FORMA DE SEMIDEUS — tecla T / botão DEUS', 3); }
+    sdButton(can && !st.cut, st.sd ? Math.ceil(st.sd.phase === 'on' ? SD_DUR - st.sd.t : 0) + 's' : e.cdD > 0 ? Math.ceil(e.cdD) + 's' : 'DEUS');
+    const pressed = input.wasKeyJustPressed(84) || AGE._sdTap; AGE._sdTap = false;
+    const S = st.sd;
+    if (S) {
+      if (st.dead || !p) { sdEnd(rs, true); return; }
+      S.t += dt; S.clock += dt;
+      if (S.phase === 'in' && S.t >= 1.3) { S.phase = 'on'; S.t = 0; SFX.fanfare(); flashScreen('#fff1b8'); if (S.locked && !st.cut) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(false); } catch (e2) {} S.locked = false; }
+      else if (S.phase === 'on') { e.cdZ = 0; e.cdA = 0; if (S.t >= SD_DUR) sdEnd(rs); }
+      else if (S.phase === 'out' && S.t >= 0.8) sdEnd(rs, true);
+      const hp = p.getBehavior('Health').Health(); if (S.hp != null && hp < S.hp) S.hurtT = 0.45; S.hp = hp;
+      S.hurtT = Math.max(0, (S.hurtT || 0) - dt);
+      return;
+    }
+    if (!pressed || !can || st.cut || st.dlg || st.dead || st.quiz) return;
+    if (e.cdD > 0) { SFX.deny(); toast('Forma de semideus recarregando: ' + Math.ceil(e.cdD) + 's', 1.4); return; }
+    st.sd = { phase: 'in', t: 0, clock: 0, hp: null, locked: !st.locked };
+    if (st.sd.locked) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(true); } catch (e2) {}
+    SFX.heal(); toast('NIKIAS DESPERTA O PODER DOS DEUSES!', 1.6);
+  }
+  function sdFrame(rs, p, S) {
+    const st = rs.__age;
+    if (S.phase === 'in') return ['transformar', Math.min(7, Math.floor(S.t / 0.16))];
+    if (S.phase === 'out') return ['transformar', Math.max(0, 7 - Math.floor(S.t / 0.1))];
+    if (S.hurtT > 0) return ['dano', Math.min(3, Math.floor((0.45 - S.hurtT) / 0.12))];
+    if (st.shield) return ['defesa', 1 + (Math.floor(S.clock * 4) % 3)];
+    const an = p.getAnimationName(), pf = p.getBehavior('PlatformerObject');
+    if (an === 'bater') {
+      if (!S.atk) { S.hit = (S.lastAtk != null && S.clock - S.lastAtk < 0.9) ? ((S.hit || 0) + 1) % 3 : 0; S.atk = { t: 0 }; }
+      S.atk.t += st.dt || 0.016; S.lastAtk = S.clock;
+      return ['ataque', SD_HITS[S.hit][Math.min(3, Math.floor(S.atk.t / 0.07))]];
+    }
+    S.atk = null;
+    const onFloor = pf.isOnFloor();
+    if (!onFloor) { S.air = (S.air || 0) + (st.dt || 0.016); }
+    else { if (S.air > 0.2) S.land = 0.16; S.air = 0; }
+    S.land = Math.max(0, (S.land || 0) - (st.dt || 0.016));
+    if (!onFloor) return pf.isJumping() ? ['pulo', Math.min(3, Math.floor(S.air / 0.12))] : ['queda', Math.floor(S.clock * 8) % 2];
+    if (S.land > 0) return ['queda', S.land > 0.08 ? 2 : 3];
+    if (an === 'andar') return ['andar', Math.floor(S.clock * 11) % 8];
+    return ['parado', Math.floor(S.clock * 5) % 4];
+  }
+  function sdRender(rs) {
+    const st = rs.__age, S = st && st.sd; if (!S) return; const p = player(rs); if (!p) return;
+    const L = fxLayer(rs);
+    if (!S.spr) { S.aura = new PIXI.Graphics(); S.fx = new PIXI.Sprite(); S.fx.anchor.set(0.5, 1); S.spr = new PIXI.Sprite(); [S.aura, S.fx, S.spr].forEach((o) => L.addChild(o)); }
+    const [an, i] = sdFrame(rs, p, S), tx = sdTex(an, i); if (!tx) return;
+    const r = SD[an][i], s = Math.abs(p.getScaleX()) * SD_SIZE, face = p.isFlippedX() ? -1 : 1;
+    p.setOpacity(0);
+    const x = p.getCenterXInScene() + 4 * s * face, y = sdFeet(p) + 1 * s / SD_SIZE, z = p.getZOrder();
+    S.spr.texture = tx; S.spr.anchor.set(r[4] / r[2], r[5] / r[3]); S.spr.scale.set(s * face, s); S.spr.position.set(x, y); S.spr.zIndex = z + 1;
+    let inv = false; try { inv = p.getBehavior('Health').IsDamageCooldownActive(); } catch (e) {}
+    S.spr.alpha = inv && S.phase === 'on' ? (Math.floor(S.clock * 14) % 2 ? 0.45 : 1) : 1;
+    // aura dourada pulsando e partículas subindo
+    const g = S.aura, k = S.phase === 'in' ? Math.min(1, S.t / 1.3) : S.phase === 'out' ? Math.max(0, 1 - S.t / 0.8) : 1, pulse = 0.5 + 0.5 * Math.sin(S.clock * 6);
+    g.clear(); g.zIndex = z - 1; const H = 60 * s;
+    g.beginFill(0xffc83a, (0.10 + 0.07 * pulse) * k); g.drawEllipse(x, y - H * 0.5, 26 * s + 3 * s * pulse, H * 0.62); g.endFill();
+    g.beginFill(0xfff0a0, (0.10 + 0.05 * pulse) * k); g.drawEllipse(x, y - H * 0.5, 17 * s, H * 0.45); g.endFill();
+    S.parts = S.parts || [];
+    if (S.phase !== 'out' && Math.random() < 0.6) S.parts.push({ x: x + (Math.random() - 0.5) * 34 * s, y: y - Math.random() * 20 * s, v: (25 + Math.random() * 35) * s, life: 1 });
+    S.parts = S.parts.filter((q) => (q.life -= (st.dt || 0.016) * 1.3) > 0);
+    S.parts.forEach((q) => { q.y -= q.v * (st.dt || 0.016); g.beginFill(q.life > 0.5 ? 0xfff2a8 : 0xffb830, q.life * k); g.drawRect(q.x, q.y, 1.6 * s, 1.6 * s); g.endFill(); });
+    // efeitos da prancha: coluna de luz na transformação, anel no chão durante a forma divina
+    const fx = S.fx; fx.zIndex = z - 1;
+    if (S.phase === 'in' || S.phase === 'out') { const ft = sdTex('efeitos', S.phase === 'in' && S.t > 1.0 ? 2 : 1); if (ft) { fx.texture = ft; fx.visible = true; fx.scale.set(s * 1.1); fx.position.set(x, y + 2 * s); fx.alpha = 0.85 * k; } }
+    else { const ft = sdTex('efeitos', 0); if (ft) { fx.texture = ft; fx.visible = true; fx.scale.set(s * 0.6, s * 0.5); fx.position.set(x, y + 4 * s); fx.alpha = 0.35 + 0.25 * pulse; } }
+  }
 
   // ================================================================ MAIN LOOP HOOKS
   gdjs.registerRuntimeScenePreEventsCallback(function (rs) {
