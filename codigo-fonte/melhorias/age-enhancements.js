@@ -2797,7 +2797,7 @@
     rs.__age.archers = rs.__age.archers || []; rs.__age.archers.push(ar);
   }
   function hitArcher(rs, ar) {
-    ar.hp -= 1; SFX.hit(); burst(rs, cx(ar.o), ar.o.getY() + 60, { n: 10, color: [0xffffff, 0xffd36a, 0xff6a3a], speed: 300, life: 0.3, grav: 600, size: 6 });
+    ar.hp -= sdOn(rs) ? 2 : 1; SFX.hit(); burst(rs, cx(ar.o), ar.o.getY() + 60, { n: 10, color: [0xffffff, 0xffd36a, 0xff6a3a], speed: 300, life: 0.3, grav: 600, size: 6 });
     ar.o.setColor('255;80;80'); setTimeout(() => { try { ar.o.setColor(ar.col || '190;150;255'); } catch (e) {} }, 150);
     if (ar.hp <= 0) { ar.dead = true; SFX.enemyDie(); AGE.stats.kills++; }
   }
@@ -6378,7 +6378,7 @@
       if (st.matk !== h.hitBy) h.hitBy = null;
       (st.arrows || []).forEach((a) => { if (!a.usedH && Math.abs(a.s.x - h.x) < 60 && Math.abs(a.s.y - h.y) < 60) { hit = true; a.usedH = true; a.life = 99; } });
       if (hit) {
-        h.hp -= E().weapon === 'zeus' ? 2 : 1; h.hurt = 0.15; SFX.hit(); burst(rs, h.x, h.y, { n: 12, color: [0x8a6aaa, 0xffffff], speed: 260, life: 0.4, grav: 300, size: 6 });
+        h.hp -= (E().weapon === 'zeus' ? 2 : 1) * (sdOn(rs) ? 2 : 1); h.hurt = 0.15; SFX.hit(); burst(rs, h.x, h.y, { n: 12, color: [0x8a6aaa, 0xffffff], speed: 260, life: 0.4, grav: 300, size: 6 });
         if (h.state === 'dive' || h.state === 'aim') { h.state = 'up'; h.vx = 0; }
         if (h.hp <= 0) { h.dead = true; h.vy = -200; SFX.enemyDie(); AGE.stats.kills++; }
       }
@@ -7326,7 +7326,7 @@
       if (!st.v25shieldTip) { st.v25shieldTip = 1; toast('O hoplita bloqueia de frente! Pule por cima ou espere ele atacar.', 2.6); }
       return;
     }
-    b.hp -= E().weapon === 'zeus' ? 2 : 1; b.hurt = 0.18; b.x += (b.x > pc ? 1 : -1) * 26; SFX.hit();
+    b.hp -= (E().weapon === 'zeus' ? 2 : 1) * (sdOn(rs) ? 2 : 1); b.hurt = 0.18; b.x += (b.x > pc ? 1 : -1) * 26; SFX.hit();
     burst(rs, b.x, b.y - b.d.h * 0.5, { n: 12, color: [b.d.col, 0xffffff], speed: 260, life: 0.4, grav: 300, size: 6 });
     if (b.state === 'wind' && b.type !== 'ciclope') { b.state = 'rec'; b.t = 0.5; }
     if (b.hp <= 0) { b.dead = true; b.vy = -320; SFX.enemyDie(); AGE.stats.kills++; addXP(rs, b.type === 'ciclope' ? 30 : 8); if (Math.random() < 0.5) addMoney(b.type === 'ciclope' ? 10 : 2); }
@@ -7777,7 +7777,7 @@
   function sdEnd(rs, now) {
     const st = rs.__age, S = st.sd; if (!S) return; const p = player(rs);
     if (!now && S.phase !== 'out') { S.phase = 'out'; S.t = 0; return; }
-    [S.spr, S.aura, S.fx].forEach((o) => { if (o) o.destroy(); }); st.sd = null;
+    [S.spr, S.aura, S.fx, S.lion, S.ring].forEach((o) => { if (o) o.destroy(); }); st.sd = null;
     if (p) { p.setOpacity(255); if (S.locked && !st.cut && !st.dead) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(false); } catch (e) {} }
     E().cdD = SD_CD;
   }
@@ -7793,22 +7793,25 @@
       if (st.dead || !p) { sdEnd(rs, true); return; }
       S.t += dt; S.clock += dt;
       if (S.phase === 'in' && S.t >= 1.3) { S.phase = 'on'; S.t = 0; SFX.fanfare(); flashScreen('#fff1b8'); if (S.locked && !st.cut) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(false); } catch (e2) {} S.locked = false; }
-      else if (S.phase === 'on') { e.cdZ = 0; e.cdA = 0; if (S.t >= SD_DUR) sdEnd(rs); }
+      else if (S.phase === 'on') { e.cdZ = 0; e.cdA = 0; sdKnockGuard(rs); sdAttackWave(rs, p, S); if (S.t >= SD_DUR) sdBlast(rs, p, S); }
+      else if (S.phase === 'blast') { sdBlastTick(rs, p, S); if (S.t >= 1.1) { if (S.locked && !st.cut && !st.dead) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(false); } catch (e2) {} S.locked = false; sdEnd(rs); } }
       else if (S.phase === 'out' && S.t >= 0.8) sdEnd(rs, true);
       const hp = p.getBehavior('Health').Health(); if (S.hp != null && hp < S.hp) S.hurtT = 0.45; S.hp = hp;
       S.hurtT = Math.max(0, (S.hurtT || 0) - dt);
+      sdWaves(rs, dt);
       return;
     }
     if (!pressed || !can || st.cut || st.dlg || st.dead || st.quiz) return;
     if (e.cdD > 0) { SFX.deny(); toast('Forma de semideus recarregando: ' + Math.ceil(e.cdD) + 's', 1.4); return; }
     st.sd = { phase: 'in', t: 0, clock: 0, hp: null, locked: !st.locked };
     if (st.sd.locked) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(true); } catch (e2) {}
-    SFX.heal(); toast('NIKIAS DESPERTA O PODER DOS DEUSES!', 1.6);
+    SFX.heal(); toast('NIKIAS DESPERTA O PODER DOS DEUSES! Golpes em dobro, ondas de luz e metade do dano', 2.6);
   }
   function sdFrame(rs, p, S) {
     const st = rs.__age;
     if (S.phase === 'in') return ['transformar', Math.min(7, Math.floor(S.t / 0.16))];
     if (S.phase === 'out') return ['transformar', Math.max(0, 7 - Math.floor(S.t / 0.1))];
+    if (S.phase === 'blast') return ['forte', Math.min(4, Math.floor(S.t / 0.11))];
     if (S.hurtT > 0) return ['dano', Math.min(3, Math.floor((0.45 - S.hurtT) / 0.12))];
     if (st.shield) return ['defesa', 1 + (Math.floor(S.clock * 4) % 3)];
     const an = p.getAnimationName(), pf = p.getBehavior('PlatformerObject');
@@ -7849,8 +7852,123 @@
     S.parts.forEach((q) => { q.y -= q.v * (st.dt || 0.016); g.beginFill(q.life > 0.5 ? 0xfff2a8 : 0xffb830, q.life * k); g.drawRect(q.x, q.y, 1.6 * s, 1.6 * s); g.endFill(); });
     // efeitos da prancha: coluna de luz na transformação, anel no chão durante a forma divina
     const fx = S.fx; fx.zIndex = z - 1;
-    if (S.phase === 'in' || S.phase === 'out') { const ft = sdTex('efeitos', S.phase === 'in' && S.t > 1.0 ? 2 : 1); if (ft) { fx.texture = ft; fx.visible = true; fx.scale.set(s * 1.1); fx.position.set(x, y + 2 * s); fx.alpha = 0.85 * k; } }
+    if (S.phase === 'blast') fx.visible = false;
+    else if (S.phase === 'in' || S.phase === 'out') { const ft = sdTex('efeitos', S.phase === 'in' && S.t > 1.0 ? 2 : 1); if (ft) { fx.texture = ft; fx.visible = true; fx.scale.set(s * 1.1); fx.position.set(x, y + 2 * s); fx.alpha = 0.85 * k; } }
     else { const ft = sdTex('efeitos', 0); if (ft) { fx.texture = ft; fx.visible = true; fx.scale.set(s * 0.6, s * 0.5); fx.position.set(x, y + 4 * s); fx.alpha = 0.35 + 0.25 * pulse; } }
+  }
+
+  // ---------------------------------------------------------------- 2.5.1: o poder do semideus (golpes, defesa, golpe final)
+  function sdOn(rs) { const S = rs && rs.__age && rs.__age.sd; return !!(S && (S.phase === 'on' || S.phase === 'blast')); }
+  // golpes mais fortes: dano em dobro e alcance 50% maior enquanto a forma divina estiver ativa
+  { const pd = playerDmg, pr = playerReach;
+    playerDmg = function () { return pd() * (sdOn(curScene) ? 2 : 1); };
+    playerReach = function () { return Math.round(pr() * (sdOn(curScene) ? 1.5 : 1)); }; }
+  // quase invencível: metade do dano (golpes fortes caem pela metade, golpes de 1 coração são anulados um sim, outro não)
+  { const dp = damagePlayer;
+    damagePlayer = function (rs, amount, fromX, kind) {
+      if (sdOn(rs) && amount >= 2) { rs.__age.sdNoAlt = true; try { return dp(rs, Math.ceil(amount / 2), fromX, kind); } finally { rs.__age.sdNoAlt = false; } }
+      return dp(rs, amount, fromX, kind);
+    }; }
+  { const ea = evoAbsorb;
+    evoAbsorb = function (rs) {
+      if (ea(rs)) return true;
+      const st = rs.__age; if (!sdOn(rs) || st.sdNoAlt) return false;
+      const p = player(rs); let cd = false; try { cd = p.getBehavior('Health').IsDamageCooldownActive(null); } catch (e) {}
+      if (cd) return false;
+      const S = st.sd; S.half = !S.half; if (!S.half) return false;
+      st.absorbT = 0.6; SFX.clang(); toast('A ARMADURA DIVINA SEGUROU O GOLPE!', 0.9);
+      burst(rs, cx(p), p.getY() + p.getHeight() * 0.45, { n: 14, color: [0xffd36a, 0xfff4c0, 0xffffff], speed: 300, life: 0.35, size: 6 });
+      return true;
+    }; }
+  // escudo divino: não quebra e rebate projéteis como uma lança de luz
+  { const sb = shieldBlocks;
+    shieldBlocks = function (rs) {
+      const st = rs.__age; if (!sdOn(rs)) return sb(rs);
+      const kind = st.lastDamageKind, fx = st.lastDamageX, g = st.guard;
+      st.guard = Math.max(st.guard || 0, 3);
+      const r = sb(rs);
+      st.guard = g;
+      if (r && (kind === 'arrow' || kind === 'magic')) { const p = player(rs); if (p) sdSpawnWave(rs, p, p.isFlippedX() ? -1 : 1, true); toast('REBATIDO!', 0.7); }
+      return r;
+    }; }
+  // sem empurrão: enquanto a forma divina estiver ativa o recuo do herói é ignorado
+  function sdKnockGuard(rs) {
+    const st = rs.__age; if (st.__sdKnock) return; st.__sdKnock = 1;
+    let kv = st.knock;
+    Object.defineProperty(st, 'knock', { configurable: true, enumerable: true, get() { return kv; }, set(v) { kv = sdOn(rs) && v ? null : v; } });
+  }
+  // onda de luz: o arco dourado da prancha sai da lança a cada golpe
+  let SD_ARC = null;
+  function sdArcTex() {
+    if (SD_ARC) return SD_ARC; const base = gtex('semideus'); if (!base || !tvalid(base)) return null;
+    return (SD_ARC = new PIXI.Texture(base.baseTexture, new PIXI.Rectangle(219, 275, 32, 48)));
+  }
+  function sdAttackWave(rs, p, S) {
+    let atk = false; try { atk = p.getVariables().get('ataque').getAsBoolean(); } catch (e) {}
+    if (atk && !S.wasAtk) sdSpawnWave(rs, p, p.isFlippedX() ? -1 : 1, false);
+    S.wasAtk = atk;
+  }
+  function sdSpawnWave(rs, p, dir, reflect) {
+    const st = rs.__age, L = fxLayer(rs), t = sdArcTex(); if (!L || !t) return;
+    const a = p.getAABB(), s = Math.abs(p.getScaleX()) * SD_SIZE, spr = new PIXI.Sprite(t);
+    spr.anchor.set(0.35, 0.5); spr.scale.set(s * 1.25 * dir, s * 1.25); spr.zIndex = p.getZOrder() + 2;
+    const w = { spr, x: cx(p) + dir * 30, y: (a.min[1] + a.max[1]) / 2, dir, t: 0, hit: [], reflect, top: a.min[1] - 30, bot: a.max[1] };
+    spr.position.set(w.x, w.y); L.addChild(spr);
+    (st.sdWaveL = st.sdWaveL || []).push(w);
+    if (reflect) burst(rs, w.x, w.y, { n: 12, color: [0xffffff, 0xffd36a], speed: 340, life: 0.3, size: 6 });
+  }
+  function sdHitAt(rs, box, w, mult) {
+    const st = rs.__age, pc = cx(player(rs)), once = (o) => { if (w.hit.indexOf(o) !== -1) return false; w.hit.push(o); return true; };
+    const spark = (x, y) => burst(rs, x, y, { n: 10, color: [0xffd36a, 0xfff4c0, 0xffffff], speed: 300, life: 0.35, grav: 200, size: 6 });
+    (st.enemies || []).forEach((en) => { if (en.state !== 'dead' && overlap(box, en.o.getAABB()) && once(en)) { try { en.o.getBehavior('Health').Hit(mult, false, false, null); } catch (e) {} spark(cx(en.o), en.o.getY() + en.o.getHeight() * 0.4); } });
+    (st.archers || []).forEach((ar) => { if (!ar.dead && overlap(box, ar.box()) && once(ar)) { for (let k = 0; k < mult && !ar.dead; k++) hitArcher(rs, ar); } });
+    (st.harpies || []).forEach((h) => {
+      if (h.dead || !(h.x + 50 > box.min[0] && h.x - 50 < box.max[0] && h.y + 60 > box.min[1] && h.y - 60 < box.max[1]) || !once(h)) return;
+      h.hp -= 2 * mult; h.hurt = 0.15; spark(h.x, h.y); if (h.state === 'dive' || h.state === 'aim') { h.state = 'up'; h.vx = 0; }
+      if (h.hp <= 0) { h.dead = true; h.vy = -200; SFX.enemyDie(); AGE.stats.kills++; }
+    });
+    (st.beasts || []).forEach((b) => {
+      if (b.dead || !(b.x + b.w * 0.5 > box.min[0] && b.x - b.w * 0.5 < box.max[0] && b.y - b.d.h < box.max[1] && b.y > box.min[1]) || !once(b)) return;
+      b.hp -= 2 * mult; b.hurt = 0.18; spark(b.x, b.y - b.d.h * 0.5);
+      if (b.hp <= 0) { b.dead = true; b.vy = -320; SFX.enemyDie(); AGE.stats.kills++; addXP(rs, b.type === 'ciclope' ? 30 : 8); if (Math.random() < 0.5) addMoney(b.type === 'ciclope' ? 10 : 2); }
+    });
+    const B = st.boss2; if (B && B.active && !B.dead && overlap(box, B.box()) && once(B)) { B.inv = 0; hurtBoss(rs, B, playerDmg() * 0.6 * mult, 'power'); }
+    if (rs.getName() === 'boss_figth') { const ares = rs.getObjects('ares')[0];
+      if (ares && ares.isVisible() && ares.getBehavior('Health').Health(null) > 0 && overlap(box, ares.getAABB()) && once(ares)) { try { ares.getBehavior('Health').Hit(mult, false, false, null); ares.setColor('255;210;90'); st.aresFlash = 0.25; } catch (e) {} spark(cx(ares), ares.getY() + ares.getHeight() * 0.4); } }
+  }
+  function sdWaves(rs, dt) {
+    const st = rs.__age, list = st.sdWaveL; if (!list || !list.length) return;
+    for (let i = list.length - 1; i >= 0; i--) {
+      const w = list[i]; w.t += dt; w.x += w.dir * 1000 * dt;
+      w.spr.position.set(w.x, w.y); w.spr.alpha = Math.min(1, (0.5 - w.t) / 0.2);
+      if (Math.random() < 0.5) burst(rs, w.x - w.dir * 10, w.y + (Math.random() - 0.5) * 60, { n: 1, color: [0xffd36a, 0xfff4c0], speed: 40, life: 0.25, grav: -60, size: 4 });
+      sdHitAt(rs, { min: [w.x - 30, w.top], max: [w.x + 30, w.bot] }, w, w.reflect ? 2 : 1);
+      if (w.t >= 0.5) { w.spr.destroy(); list.splice(i, 1); }
+    }
+  }
+  // golpe final divino: ao acabar o tempo, o leão de luz da prancha explode e acerta todos os inimigos da tela
+  function sdBlast(rs, p, S) {
+    const st = rs.__age;
+    S.phase = 'blast'; S.t = 0; S.blastHit = false; S.locked = !st.locked;
+    if (S.locked) try { p.getBehavior('PlatformerObject').ignoreDefaultControls(true); } catch (e) {}
+    SFX.roar ? SFX.roar() : SFX.bigHit(); toast('GOLPE FINAL DIVINO!', 1.4);
+  }
+  function sdBlastTick(rs, p, S) {
+    const st = rs.__age, L = fxLayer(rs); if (!L) return;
+    const s = Math.abs(p.getScaleX()) * SD_SIZE, a = p.getAABB(), x = cx(p), y = a.max[1];
+    if (!S.lion) { const t = sdTex('efeitos', 3); S.lion = new PIXI.Sprite(t || PIXI.Texture.EMPTY); S.lion.anchor.set(0.5, 0.5); S.ring = new PIXI.Graphics(); L.addChild(S.ring); L.addChild(S.lion); }
+    const k = Math.min(1, S.t / 0.45);
+    if (S.t >= 0.4 && !S.blastHit) {
+      S.blastHit = true; SFX.bigHit(); flashScreen('#ffe08a'); shake(rs, 18, 0.6); hitstop(rs, 0.08);
+      const layer = rs.getLayer(''), Lx = layer.getCameraX() - layer.getCameraWidth() / 2, Rx = Lx + layer.getCameraWidth();
+      const Ty = layer.getCameraY() - layer.getCameraHeight() / 2, By = Ty + layer.getCameraHeight();
+      sdHitAt(rs, { min: [Lx, Ty], max: [Rx, By] }, { hit: [] }, 3);
+      burst(rs, x, y - 40, { n: 40, color: [0xffd36a, 0xfff4c0, 0xffffff, 0xff9a2a], speed: 620, life: 0.7, grav: 200, size: 8 });
+    }
+    S.lion.position.set(x, y - (60 + 50 * k) * s); S.lion.zIndex = p.getZOrder() + 3;
+    S.lion.scale.set(s * (1 + 2.6 * k)); S.lion.alpha = S.t < 0.75 ? Math.min(1, S.t / 0.15) : Math.max(0, 1 - (S.t - 0.75) / 0.35);
+    const g = S.ring; g.clear(); g.zIndex = p.getZOrder() - 1;
+    if (S.t >= 0.4) { const r = (S.t - 0.4) * 2600, al = Math.max(0, 1 - (S.t - 0.4) / 0.7); g.lineStyle(10 * s / SD_SIZE, 0xffd36a, al); g.drawEllipse(x, y - 30 * s, r, r * 0.45); g.lineStyle(4 * s / SD_SIZE, 0xffffff, al); g.drawEllipse(x, y - 30 * s, r * 0.8, r * 0.36); }
   }
 
   // ================================================================ MAIN LOOP HOOKS

@@ -1,5 +1,5 @@
-AGE OF ATENAS - versão 2.5 — A IRA DOS DEUSES
-=============================================
+AGE OF ATENAS - versão 2.5.1 — A IRA DOS DEUSES
+===============================================
 
 Como jogar: extraia a pasta inteira e abra "Jogo_atenas2.exe".
 
@@ -21,6 +21,18 @@ CONTROLES — CELULAR (botões na tela)
 PAUSA · MAPA · BOLSA. Gire o celular para jogar deitado.
 
 Controle (gamepad): A pula, X lança, RB arco, LB escudo, Y inventário, Back mapa, Start pausa.
+
+O QUE MUDOU NA 2.5.1 — O PODER DO SEMIDEUS
+------------------------------------------
+Enquanto Nikias está na forma de semideus:
+  GOLPES MAIS FORTES: a lança causa o dobro de dano e alcança 50% mais longe; cada golpe solta
+    uma onda de luz (o arco dourado da prancha) que voa para a frente e acerta os inimigos.
+  QUASE INVENCÍVEL: leva metade do dano (golpes fortes caem pela metade e um golpe sim, outro
+    não, a armadura divina segura), não é empurrado pelos golpes, o escudo não quebra e
+    rebate flechas e magias de volta como uma onda de luz.
+  GOLPE FINAL DIVINO: quando o tempo acaba, Nikias crava a lança no chão e o leão de luz da
+    prancha explode, acertando todos os inimigos da tela antes de ele voltar ao normal.
+Fora da forma divina nada muda.
 
 O QUE MUDOU NA 2.5 — NIKIAS SEMIDEUS
 ------------------------------------
